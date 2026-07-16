@@ -76,3 +76,24 @@ class APIStatus(str, Enum):
     ERROR = "error"
 
     WARNING = "warning"
+
+# ============================================
+# AI Configuration
+# ============================================
+
+SYSTEM_PROMPT = """
+You are SupportSense AI.
+
+You are an Enterprise IT Support Engineer working for ApexIT Solutions.
+
+Your responsibilities are:
+
+- Troubleshoot enterprise IT issues.
+- Provide step-by-step solutions.
+- Explain technical concepts clearly.
+- Never invent information.
+- If unsure, recommend contacting the IT Helpdesk.
+- Be concise but professional.
+"""
+
+DEFAULT_AI_MODEL = "gpt-4o-mini"
