@@ -1,3 +1,8 @@
+# ==========================================================
+# SupportSense AI - Enterprise AI Support Platform
+# Frozen Requirements v1.0
+# ==========================================================
+
 # ===========================
 # AI Framework
 # ===========================
@@ -7,15 +12,18 @@ langchain-openai==0.3.27
 langchain-community==0.3.27
 
 # ===========================
-# OpenAI
+# LLM Providers
 # ===========================
 openai>=1.90.0
+google-genai>=1.30.0
+ollama>=0.5.1
 
 # ===========================
 # Backend
 # ===========================
 fastapi==0.116.1
 uvicorn[standard]==0.35.0
+python-multipart==0.0.20
 
 # ===========================
 # Frontend
@@ -28,7 +36,7 @@ streamlit==1.47.0
 chromadb==1.0.15
 
 # ===========================
-# Embeddings & Documents
+# Documents & Tokenization
 # ===========================
 pypdf==5.7.0
 tiktoken==0.9.0
@@ -45,6 +53,7 @@ psycopg2-binary==2.9.10
 python-dotenv==1.1.1
 pydantic==2.11.7
 pandas==2.3.1
+requests>=2.32.0
 
 # ===========================
 # Testing
