@@ -1,4 +1,4 @@
-from backend.app.rag.loader import EnterpriseDocumentLoader
+from app.rag.loader import EnterpriseDocumentLoader
 
 loader = EnterpriseDocumentLoader()
 

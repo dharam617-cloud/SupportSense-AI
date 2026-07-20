@@ -1,59 +1,109 @@
 """
-===========================================================
+Enterprise Prompt Builder
 SupportSense AI
-
-Enterprise Vector Store
-
-Purpose
--------
-Native ChromaDB implementation.
-
-Version
--------
-2.0
-===========================================================
 """
 
-import chromadb
+from app.common.constants import SYSTEM_PROMPT
+from app.rag.retriever import EnterpriseRetriever
 
-from backend.app.core.config import (
-    CHROMA_DB_PATH,
-    CHROMA_COLLECTION,
-)
-
-from backend.app.logging.logger import logger
-
-from backend.app.safety.exceptions import (
-    AIServiceUnavailable,
-)
+retriever = EnterpriseRetriever()
 
 
-class EnterpriseVectorStore:
+def build_prompt(
+    user_prompt: str,
+    history: list,
+) -> tuple[str, str]:
+    """
+    Build a Retrieval-Augmented prompt.
+    """
 
-    def __init__(self):
+    # Retrieve relevant chunks
+    results = retriever.retrieve(
+        query=user_prompt,
+        top_k=5,
+    )
 
-        try:
+    context = ""
 
-            logger.info(
-                "Initializing Native Chroma Client..."
-            )
+    for item in results:
 
-            self.client = chromadb.PersistentClient(
-                path=CHROMA_DB_PATH
-            )
+        metadata = item.get("metadata", {})
 
-            self.collection = self.client.get_or_create_collection(
-                name=CHROMA_COLLECTION
-            )
+        source = metadata.get(
+            "source",
+            item.get("file_name", "Unknown"),
+        )
 
-            logger.info(
-                f"Collection '{CHROMA_COLLECTION}' ready."
-            )
+        page = item.get("page", "-")
 
-        except Exception as ex:
+        document = item.get(
+            "document",
+            "",
+        )
 
-            logger.exception(str(ex))
+        context += f"""
+Source: {source}
+Page: {page}
 
-            raise AIServiceUnavailable(
-                f"Unable to initialize Chroma: {str(ex)}"
-            )
+{document}
+
+-------------------------------------------------------
+
+"""
+
+    # Conversation history
+    history_text = ""
+
+    for message in history[-5:]:
+
+        user = message.get("user", "")
+        assistant = message.get("assistant", "")
+
+        history_text += f"""
+User:
+{user}
+
+Assistant:
+{assistant}
+
+"""
+
+    prompt = f"""
+You are answering using the enterprise knowledge base.
+
+Answer using the retrieved context whenever possible.
+
+If the context contains the answer,
+provide a clear step-by-step response.
+
+If the context only partially answers the question,
+answer using the available information and mention
+that additional information may be required.
+
+Only say
+"I could not find this information in the knowledge base."
+if the retrieved context genuinely does not contain the answer.
+
+========================
+RETRIEVED CONTEXT
+========================
+
+{context}
+
+========================
+CONVERSATION
+========================
+
+{history_text}
+
+========================
+QUESTION
+========================
+
+{user_prompt}
+"""
+
+    return (
+        SYSTEM_PROMPT,
+        prompt,
+    )

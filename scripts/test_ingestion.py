@@ -1,4 +1,4 @@
-from backend.app.services.ingestion_service import (
+from app.services.ingestion_service import (
     EnterpriseIngestionService
 )
 

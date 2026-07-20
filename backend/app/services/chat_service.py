@@ -4,21 +4,21 @@ Enterprise Chat Service
 Coordinates the entire AI request pipeline.
 """
 
-from backend.app.safety.validators import validate_prompt
+from app.safety.validators import validate_prompt
 
-from backend.app.services.conversation_service import (
+from app.services.conversation_service import (
     get_conversation_history,
 )
 
-from backend.app.services.prompt_builder import (
+from app.services.prompt_builder import (
     build_prompt,
 )
 
-from backend.app.services.response_formatter import (
+from app.services.response_formatter import (
     format_response,
 )
 
-from backend.app.core.openai_client import ask_ai
+from app.core.openai_client import ask_ai
 
 
 def chat(

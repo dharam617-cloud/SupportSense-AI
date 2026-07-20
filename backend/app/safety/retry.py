@@ -14,9 +14,9 @@ Project:
 import time
 from typing import Callable, Any
 
-from backend.app.common.constants import MAX_RETRIES
-from backend.app.logging.logger import logger
-from backend.app.safety.exceptions import RetryLimitExceeded
+from app.common.constants import MAX_RETRIES
+from app.logging.logger import logger
+from app.safety.exceptions import RetryLimitExceeded
 
 
 def retry_operation(operation: Callable[..., Any], *args, **kwargs):

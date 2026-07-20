@@ -18,9 +18,9 @@ from pypdf.errors import (
     PdfStreamError,
 )
 
-from backend.app.logging.logger import logger
+from app.logging.logger import logger
 
-from backend.app.safety.exceptions import (
+from app.safety.exceptions import (
     ValidationError,
 )
 

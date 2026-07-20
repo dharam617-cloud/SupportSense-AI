@@ -14,13 +14,13 @@ Company:
     ApexIT Solutions
 """
 
-from backend.app.common.constants import (
+from app.common.constants import (
     MAX_PROMPT_LENGTH,
     INVALID_PROMPT,
     PROMPT_TOO_LONG
 )
 
-from backend.app.safety.exceptions import ValidationError
+from app.safety.exceptions import ValidationError
 
 
 def validate_prompt(prompt: str) -> str:

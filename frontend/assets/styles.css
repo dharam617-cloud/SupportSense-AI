@@ -1,0 +1,321 @@
+/* ===========================================================
+   SupportSense AI Enterprise Theme
+   ApexIT Solutions
+   =========================================================== */
+
+/* ---------- Global ---------- */
+
+html, body, [class*="css"] {
+    font-family: "Segoe UI", sans-serif;
+}
+
+.stApp {
+    background-color: #f4f7fb;
+}
+
+/* ---------- Main Container ---------- */
+
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1400px;
+}
+
+/* ---------- Sidebar ---------- */
+
+section[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #0f172a 0%,
+        #16213e 100%
+    );
+    border-right: 1px solid #24324a;
+}
+
+section[data-testid="stSidebar"] * {
+    color: white !important;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(255,255,255,0.15);
+}
+
+section[data-testid="stSidebar"] .stButton button {
+
+    width:100%;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    transition:0.25s;
+}
+
+section[data-testid="stSidebar"] .stButton button:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+}
+
+/* ---------- Headers ---------- */
+
+h1{
+
+    color:#0f172a;
+
+    font-weight:700;
+
+    letter-spacing:-0.5px;
+
+    margin-bottom:0.2rem;
+}
+
+h2{
+
+    color:#1e293b;
+
+    font-weight:600;
+}
+
+h3{
+
+    color:#334155;
+
+    font-weight:600;
+}
+
+p{
+
+    color:#475569;
+}
+
+/* ---------- Divider ---------- */
+
+hr{
+
+    border-top:1px solid #dbe4ee !important;
+}
+
+/* ---------- Metric Cards ---------- */
+
+div[data-testid="metric-container"]{
+
+    background:white;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    box-shadow:
+
+        0 3px 10px rgba(15,23,42,.05);
+
+    transition:.25s;
+}
+
+div[data-testid="metric-container"]:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+        0 10px 25px rgba(15,23,42,.10);
+}
+
+/* ---------- Containers ---------- */
+
+div[data-testid="stVerticalBlock"]>div:has(div[data-testid="stMetric"]){
+
+    gap:16px;
+}
+
+div[data-testid="stExpander"]{
+
+    border-radius:12px;
+
+    border:1px solid #e2e8f0;
+
+    overflow:hidden;
+}
+
+div[data-testid="stExpander"] details{
+
+    background:white;
+}
+
+/* ---------- Buttons ---------- */
+
+.stButton>button{
+
+    border-radius:10px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-weight:600;
+
+    padding:.60rem 1rem;
+
+    transition:.25s;
+}
+
+.stButton>button:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+        0 8px 18px rgba(37,99,235,.25);
+}
+
+/* ---------- Chat ---------- */
+
+.stChatMessage{
+
+    background:white;
+
+    border-radius:16px;
+
+    border:1px solid #e5e7eb;
+
+    padding:12px;
+
+    margin-bottom:14px;
+
+    box-shadow:
+
+        0 3px 8px rgba(0,0,0,.04);
+}
+
+.stChatInputContainer{
+
+    border-top:1px solid #dbe4ee;
+}
+
+/* ---------- Text Input ---------- */
+
+.stTextInput input{
+
+    border-radius:10px;
+
+    border:1px solid #d1d5db;
+}
+
+textarea{
+
+    border-radius:10px !important;
+}
+
+/* ---------- Success ---------- */
+
+.stSuccess{
+
+    border-radius:10px;
+}
+
+/* ---------- Info ---------- */
+
+.stInfo{
+
+    border-radius:10px;
+}
+
+/* ---------- Warning ---------- */
+
+.stWarning{
+
+    border-radius:10px;
+}
+
+/* ---------- Error ---------- */
+
+.stError{
+
+    border-radius:10px;
+}
+
+/* ---------- Tables ---------- */
+
+table{
+
+    border-radius:10px;
+
+    overflow:hidden;
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eef2f7;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#94a3b8;
+
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#64748b;
+}
+
+/* ---------- Footer ---------- */
+
+footer{
+
+    visibility:hidden;
+}
+
+/* ---------- Streamlit Menu ---------- */
+
+#MainMenu{
+
+    visibility:hidden;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:768px){
+
+.main .block-container{
+
+    padding-left:1rem;
+
+    padding-right:1rem;
+}
+
+div[data-testid="metric-container"]{
+
+    margin-bottom:10px;
+}
+
+}
+/* Hide Streamlit navigation label ("app") */
+
+[data-testid="stSidebarNav"] > div:first-child {
+    display: none;
+}

@@ -7,7 +7,7 @@ Split LangChain Documents into semantic chunks.
 
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 
-from backend.app.logging.logger import logger
+from app.logging.logger import logger
 
 
 class DocumentChunker:

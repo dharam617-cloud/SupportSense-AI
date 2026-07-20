@@ -1,44 +1,108 @@
-version: "3.9"
-
 services:
-
-  backend:
-    build:
-      context: ./backend
-    container_name: supportsense_backend
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/app
-      - ./data/chroma:/app/chroma_db
-    env_file:
-      - .env
-    depends_on:
-      - postgres
-
-  frontend:
-    build:
-      context: ./frontend
-    container_name: supportsense_frontend
-    ports:
-      - "8501:8501"
-    volumes:
-      - ./frontend:/app
-    depends_on:
-      - backend
 
   postgres:
     image: postgres:16
+
     container_name: supportsense_postgres
-    restart: always
+
+    restart: unless-stopped
 
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: postgres
       POSTGRES_DB: supportsense
 
     ports:
       - "5432:5432"
 
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  backend:
+
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    container_name: supportsense_backend
+
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    ports:
+      - "8000:8000"
+
+    environment:
+
+      # ---------- OpenAI ----------
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+
+      # ---------- Gemini ----------
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+
+      # ---------- Ollama ----------
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+
+      # ---------- Database ----------
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: supportsense
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+      # ---------- Knowledge Base ----------
+      KNOWLEDGE_BASE_PATH: /app/knowledge_base
+
+      FAISS_INDEX_PATH: /app/knowledge_base/processed/faiss.index
+      FAISS_DOCUMENTS_PATH: /app/knowledge_base/processed/documents.pkl
+      FAISS_METADATA_PATH: /app/knowledge_base/processed/metadata.pkl
+
+    volumes:
+
+      - ./knowledge_base:/app/knowledge_base
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+
+  frontend:
+
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+
+    container_name: supportsense_frontend
+
+    restart: unless-stopped
+
+    depends_on:
+      backend:
+        condition: service_started
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      API_BASE: http://backend:8000
+
+    volumes:
+      - ./frontend:/app/frontend
+
+
+volumes:
+
+  postgres_data:

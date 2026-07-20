@@ -8,7 +8,7 @@ Author:
     Dharmendra Singh
 """
 
-from backend.app.logging.logger import logger
+from app.logging.logger import logger
 
 
 FALLBACK_RESPONSES = {

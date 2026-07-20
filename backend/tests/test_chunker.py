@@ -1,4 +1,4 @@
-from backend.app.rag.chunker import DocumentChunker
+from app.rag.chunker import DocumentChunker
 
 text = """
 VPN Troubleshooting Guide

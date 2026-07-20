@@ -13,7 +13,7 @@ from openai import (
     RateLimitError,
 )
 
-from backend.app.core.config import (
+from app.core.config import (
     OPENAI_API_KEY,
     OPENAI_BASE_URL,
     OPENAI_MODEL,
@@ -21,9 +21,9 @@ from backend.app.core.config import (
     AI_MAX_TOKENS,
 )
 
-from backend.app.logging.logger import logger
+from app.logging.logger import logger
 
-from backend.app.safety.exceptions import (
+from app.safety.exceptions import (
     AIServiceUnavailable,
     ConfigurationError,
 )

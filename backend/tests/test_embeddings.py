@@ -1,4 +1,4 @@
-from backend.app.rag.embeddings import EmbeddingGenerator
+from app.rag.embeddings import EmbeddingGenerator
 
 generator = EmbeddingGenerator()
 

@@ -1,18 +1,27 @@
-from backend.app.rag.vector_store import EnterpriseVectorStore
-from langchain_core.documents import Document
+print("STEP 1")
 
-doc = Document(
-    page_content="This is a Chroma test document.",
-    metadata={"source": "unit_test"},
+import chromadb
+
+print("STEP 2")
+
+client = chromadb.PersistentClient(
+    path=r"C:\Temp\SupportSenseAI\chroma"
 )
 
-print(type(doc))
-print(doc)
-print(doc.page_content)
-print(doc.metadata)
+print("STEP 3")
 
-store = EnterpriseVectorStore()
+collection = client.get_or_create_collection("test")
 
-store.add_documents([doc])
+print("STEP 4")
 
-print("SUCCESS")
+collection.add(
+    ids=["1"],
+    documents=["Hello World"],
+    embeddings=[[0.0] * 1536],
+)
+
+print("STEP 5")
+
+count = collection.count()
+
+print("COUNT =", count)

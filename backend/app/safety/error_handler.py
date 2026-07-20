@@ -8,10 +8,10 @@ Author:
     Dharmendra Singh
 """
 
-from backend.app.common.response import error_response
-from backend.app.logging.logger import logger
+from app.common.response import error_response
+from app.logging.logger import logger
 
-from backend.app.safety.exceptions import (
+from app.safety.exceptions import (
     SupportSenseError,
 )
 

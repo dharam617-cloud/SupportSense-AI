@@ -1,5 +1,6 @@
-from backend.app.rag.vector_store import EnterpriseVectorStore
+from app.rag.vector_store import EnterpriseVectorStore
 
 store = EnterpriseVectorStore()
 
-print("✅ Vector Store created successfully.")
+print("Dimension :", store.dimension)
+print("Vectors   :", store.index.ntotal)

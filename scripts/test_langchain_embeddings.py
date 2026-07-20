@@ -1,6 +1,6 @@
 from langchain_openai import OpenAIEmbeddings
 
-from backend.app.core.config import (
+from app.core.config import (
     OPENAI_API_KEY,
     OPENAI_BASE_URL,
 )

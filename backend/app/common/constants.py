@@ -30,8 +30,6 @@ API_VERSION = "1.0.0"
 # AI Configuration
 # ==========================================================
 
-DEFAULT_MODEL = "gpt-4o-mini"
-
 MAX_PROMPT_LENGTH = 4000
 
 REQUEST_TIMEOUT = 60

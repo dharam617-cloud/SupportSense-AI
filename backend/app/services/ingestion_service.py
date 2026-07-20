@@ -1,19 +1,25 @@
 """
 Enterprise Knowledge Ingestion Service
 
-Single Responsibility:
-Orchestrate the document ingestion pipeline.
+Purpose:
+    Orchestrates the complete knowledge ingestion pipeline.
+
+Responsibilities:
+    - Load documents
+    - Chunk documents
+    - Generate embeddings
+    - Store vectors in FAISS
 """
 
 from pathlib import Path
 
-from backend.app.logging.logger import logger
+from app.logging.logger import logger
 
-from backend.app.safety.exceptions import ValidationError
+from app.safety.exceptions import ValidationError
 
-from backend.app.rag.loader import EnterpriseDocumentLoader
-from backend.app.rag.chunker import DocumentChunker
-from backend.app.rag.vector_store import EnterpriseVectorStore
+from app.rag.loader import EnterpriseDocumentLoader
+from app.rag.chunker import DocumentChunker
+from app.rag.vector_store import EnterpriseVectorStore
 
 
 class EnterpriseIngestionService:
@@ -36,19 +42,31 @@ class EnterpriseIngestionService:
 
         try:
 
-            logger.info("=" * 60)
+            logger.info("=" * 70)
             logger.info("Knowledge Ingestion Started")
-            logger.info("=" * 60)
+            logger.info("=" * 70)
 
             filename = Path(file_path).name
 
             logger.info(
-                f"Loading {filename}"
+                f"Loading document : {filename}"
             )
+
+            # ---------------------------------------------
+            # Load Document
+            # ---------------------------------------------
 
             documents = self.loader.load_document(
                 file_path
             )
+
+            logger.info(
+                f"Loaded {len(documents)} page(s)."
+            )
+
+            # ---------------------------------------------
+            # Chunk Document
+            # ---------------------------------------------
 
             logger.info(
                 "Chunking document..."
@@ -59,15 +77,23 @@ class EnterpriseIngestionService:
             )
 
             logger.info(
-                "Saving chunks to Chroma..."
+                f"Created {len(chunks)} chunks."
             )
 
-            self.vector_store.add_documents(
+            # ---------------------------------------------
+            # Store in FAISS
+            # ---------------------------------------------
+
+            logger.info(
+                "Saving chunks to FAISS..."
+            )
+
+            store_result = self.vector_store.store_documents(
                 chunks
             )
 
             logger.info(
-                "Knowledge ingestion completed."
+                "Knowledge ingestion completed successfully."
             )
 
             return {
@@ -79,6 +105,10 @@ class EnterpriseIngestionService:
                 "pages": len(documents),
 
                 "chunks": len(chunks),
+
+                "vector_store": "FAISS",
+
+                "stored_chunks": store_result["stored_chunks"],
 
                 "message": "Document successfully ingested."
 

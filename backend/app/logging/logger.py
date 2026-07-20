@@ -14,7 +14,7 @@ Project:
 import logging
 import os
 
-from backend.app.common.constants import LOG_FILE, LOG_LEVEL
+from app.common.constants import LOG_FILE, LOG_LEVEL
 
 
 os.makedirs("data/logs", exist_ok=True)
@@ -43,3 +43,9 @@ if not logger.handlers:
     logger.addHandler(file_handler)
 
     logger.addHandler(console_handler)
+def get_logger(name: str = "SupportSenseAI"):
+    """
+    Returns the configured application logger.
+    """
+
+    return logger
