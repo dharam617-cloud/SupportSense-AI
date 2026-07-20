@@ -87,3 +87,18 @@ htmlcov/
 # ==========================================================
 *.tmp
 *.bak
+# Runtime data
+data/postgres/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
